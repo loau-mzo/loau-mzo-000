@@ -1,0 +1,166 @@
+{
+  "admin_panel_structure": {
+    "project_name": "Telegram Bot Admin Panel",
+    "description": "نظام متكامل لإدارة بوت تيليجرام مع لوحة تحكم متقدمة",
+    "files": [
+      {
+        "file_name": "main_admin.py",
+        "purpose": "الواجهة الرئيسية للوحة الأدمن وإدارة الحالات الأساسية",
+        "dependencies": ["keyboards.py", "helpers.py"],
+        "functions": [
+          "admin_panel - عرض اللوحة الرئيسية",
+          "toggle_handler - معالج تبديل الإعدادات",
+          "إدارة حالات المحادثة (ADD_CHANNEL, BAN_USER, etc)"
+        ],
+        "required_data": ["js_data من data_manager", "admin_ids"]
+      },
+      {
+        "file_name": "subscription_manager.py",
+        "purpose": "إدارة نظام الاشتراك الإجباري في القنوات",
+        "dependencies": ["keyboards.py", "helpers.py", "main_admin.py"],
+        "functions": [
+          "show_channel_menu - عرض قائمة القنوات",
+          "add_channel_prompt - طلب إضافة قناة",
+          "add_channel - إضافة قناة جديدة",
+          "view_channels - عرض القنوات المتاحة",
+          "delete_all_channels - حذف جميع القنوات",
+          "set_sub_message_prompt - تغيير رسالة الاشتراك"
+        ],
+        "required_data": ["js_data.sub.ch", "js_data.bot.subK"]
+      },
+      {
+        "file_name": "ban_manager.py",
+        "purpose": "إدارة نظام حظر المستخدمين",
+        "dependencies": ["keyboards.py", "helpers.py", "main_admin.py"],
+        "functions": [
+          "show_ban_menu - عرض قائمة الحظر",
+          "ban_user_prompt - طلب حظر مستخدم",
+          "ban_user - تنفيذ الحظر",
+          "view_banned_users - عرض المحظورين"
+        ],
+        "required_data": ["js_data.banlist", "user_ids المحظورين"]
+      },
+      {
+        "file_name": "admin_manager.py",
+        "purpose": "إدارة أدمنية البوت",
+        "dependencies": ["keyboards.py", "helpers.py", "main_admin.py"],
+        "functions": [
+          "show_admin_menu - عرض قائمة الأدمنية",
+          "add_admin_prompt - طلب إضافة أدمن",
+          "add_admin - إضافة أدمن جديد",
+          "view_admins - عرض قائمة الأدمنية"
+        ],
+        "required_data": ["js_data.bot.admin", "admin_ids"]
+      },
+      {
+        "file_name": "ads_manager.py",
+        "purpose": "إدارة الإعلانات داخل البوت",
+        "dependencies": ["keyboards.py", "helpers.py", "main_admin.py"],
+        "functions": [
+          "show_ads_menu - عرض قائمة الإعلانات",
+          "view_ad - عرض الإعلان الحالي",
+          "add_ad_prompt - طلب إضافة إعلان",
+          "add_ad - إضافة إعلان جديد",
+          "delete_ad - حذف الإعلان"
+        ],
+        "required_data": ["js_data.ads", "محتويات الإعلانات"]
+      },
+      {
+        "file_name": "broadcast_manager.py",
+        "purpose": "إدارة نظام البث والرسائل الجماعية",
+        "dependencies": ["keyboards.py", "helpers.py"],
+        "functions": [
+          "show_broadcast_menu - عرض قائمة البث",
+          "broadcast_to_private - بث للخاص",
+          "broadcast_to_groups - بث للكروبات",
+          "broadcast_to_all - بث للكل",
+          "forward_to_private - توجيه للخاص",
+          "forward_to_groups - توجيه للكروبات",
+          "forward_to_all - توجيه للكل",
+          "show_statistics - عرض إحصائيات البث",
+          "set_start_count - تعيين عدد البدأ"
+        ],
+        "required_data": ["members_file", "groups_file", "all_chats_file", "js_data.bot.startB"]
+      },
+      {
+        "file_name": "backup_manager.py",
+        "purpose": "إدارة النسخ الاحتياطي والاستعادة",
+        "dependencies": ["keyboards.py", "helpers.py", "main_admin.py"],
+        "functions": [
+          "show_backup_menu - عرض قائمة النسخ الاحتياطي",
+          "get_backup - جلب نسخة احتياطية",
+          "restore_backup - استعادة النسخة",
+          "upload_members_prompt - رفع ملف الأعضاء",
+          "upload_groups_prompt - رفع ملف الكروبات",
+          "run_daily_backup_job - نسخ احتياطي يومي تلقائي"
+        ],
+        "required_data": ["Js.json", "Js.txt", "member.txt", "chat.txt"]
+      },
+      {
+        "file_name": "keyboards.py",
+        "purpose": "توليد جميع واجهات الكيبورد للبوت",
+        "dependencies": [],
+        "functions": [
+          "get_main_admin_keyboard - كيبورد الرئيسي",
+          "get_channel_menu_keyboard - كيبورد القنوات",
+          "get_ban_menu_keyboard - كيبورد الحظر",
+          "get_admin_menu_keyboard - كيبورد الأدمنية",
+          "get_ads_menu_keyboard - كيبورد الإعلانات",
+          "get_broadcast_menu_keyboard - كيبورد البث",
+          "get_backup_menu_keyboard - كيبورد النسخ الاحتياطي",
+          "get_statistics_keyboard - كيبورد الإحصائيات",
+          "get_finance_keyboard - كيبورد التمويل",
+          "كيبوردات متجر الأرقام (sales)"
+        ],
+        "required_data": ["js_data للتحقق من الحالات"]
+      },
+      {
+        "file_name": "helpers.py",
+        "purpose": "الدوال المساعدة والمشتركة بين جميع الملفات",
+        "dependencies": [],
+        "functions": [
+          "read_lines - قراءة الملفات النصية",
+          "append_line - إضافة سطر جديد",
+          "write_text - كتابة نص إلى ملف",
+          "read_text - قراءة محتوى الملف",
+          "get_chat_link - إنشاء روابط الدردشات",
+          "get_user_count - عد المستخدمين",
+          "get_group_count - عد الكروبات",
+          "is_admin - التحقق من صلاحية أدمن",
+          "is_sudo - التحقق من صلاحية مطور",
+          "format_number - تنسيق الأرقام",
+          "get_bot_status - حالة البوت"
+        ],
+        "required_data": ["جميع الملفات النصية (.txt)"]
+      }
+    ],
+    "data_files": {
+      "Js.json": "البيانات الرئيسية للإعدادات والمستخدمين",
+      "Ds.json": "بيانات إضافية",
+      "Vs.json": "بيانات متغيرة",
+      "forwardM.json": "بيانات التوجيه",
+      "sales.json": "بيانات متجر الأرقام",
+      "member.txt": "قائمة الأعضاء",
+      "chat.txt": "قائمة الكروبات",
+      "allchat.txt": "جميع المحادثات",
+      "stats_users.txt": "إحصائيات المستخدمين",
+      "stats_bc.txt": "إحصائيات البث"
+    },
+    "required_variables": {
+      "TOKEN": "توكن البوت",
+      "SUDO_ID": "ايدي المطور الأساسي",
+      "ADMIN_IDS": "قائمة ايدي الأدمنية",
+      "SALES_ADMIN_ID": "ايدي أدمن المتجر",
+      "TOKENSIM": "توكن API FiveSim"
+    },
+    "conversation_states": {
+      "ADD_CHANNEL": 0,
+      "BAN_USER": 1,
+      "ADD_ADMIN": 2,
+      "ADD_AD": 3,
+      "BROADCAST_MESSAGE": 4,
+      "UPLOAD_MEMBERS": 5,
+      "UPLOAD_GROUPS": 6
+    }
+  }
+}
